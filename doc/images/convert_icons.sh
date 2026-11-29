@@ -1,5 +1,4 @@
 #! /bin/bash
-# -----------------------------------------------------------------------------
 # MIT License
 #
 # Copyright (c) 2020-2026 Ivo Steinbrecher
@@ -21,7 +20,6 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-# -----------------------------------------------------------------------------
 
 
 declare -a ARRAY=("tool_create" "tool_options" "tool_redo" "tool_save_as_pdf" "tool_testing")
