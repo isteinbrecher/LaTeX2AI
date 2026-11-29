@@ -42,6 +42,13 @@ repos:
       - id: bandit
         name: Run bandit (security linter for python)
         additional_dependencies: ["bandit[toml]"]
+  - repo: https://github.com/cheshirekow/cmake-format-precommit
+    rev: v0.6.13
+    hooks:
+      - id: cmake-format
+        name: Format cmake
+        args: [--in-place]
+        additional_dependencies: [pyyaml>=5.1]
   - repo: https://github.com/pre-commit/mirrors-clang-format
     rev: v19.1.5
     hooks:
@@ -98,15 +105,6 @@ repos:
           - LICENSE
           - --comment-style
           - "%"
-          - --no-extra-eol
-      - id: insert-license
-        name: Insert license header (@REM)
-        types_or: [batch]
-        args:
-          - --license-filepath
-          - LICENSE
-          - --comment-style
-          - "@REM"
           - --no-extra-eol
       - id: insert-license
         name: Insert license header (<!-- -->)

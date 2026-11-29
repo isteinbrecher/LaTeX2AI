@@ -1,4 +1,3 @@
-#! /bin/bash
 # MIT License
 #
 # Copyright (c) 2020-2026 Ivo Steinbrecher
@@ -21,12 +20,5 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-# Get the path of the current script
-SCRIPT_DIR="$(dirname "$0")"
-
-# Remove an existing version
-BUILD_PATH=${SCRIPT_DIR}/../../output/mac/${L2A_BUILD_TYPE}/LaTeX2AI.aip
-rm -rf ${BUILD_PATH}
-
-# Build the version of LaTeX2AI
-xcodebuild -project ${SCRIPT_DIR}/../LaTeX2AI.xcodeproj -scheme "LaTeX2AI" -configuration "${L2A_BUILD_TYPE}" -destination "generic/platform=macOS" clean build
+# LaTeX2AI sources in src/tests/
+l2a_add_sources()

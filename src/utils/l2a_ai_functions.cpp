@@ -91,7 +91,7 @@ void L2A::AI::SetPlacement(
 /**
  *
  */
-std::tuple<PlaceMethod, PlaceAlignment, AIBoolean> L2A::AI::GetPlacement(const AIArtHandle& placed_item)
+std::tuple<PlaceMethod, PlaceAlignment, bool> L2A::AI::GetPlacement(const AIArtHandle& placed_item)
 {
     PlaceMethod method;
     PlaceAlignment alignment;
@@ -99,7 +99,8 @@ std::tuple<PlaceMethod, PlaceAlignment, AIBoolean> L2A::AI::GetPlacement(const A
     ASErr error = kNoErr;
     error = sAIPlaced->GetPlaceOptions(placed_item, &method, &alignment, &clip);
     l2a_check_ai_error(error);
-    return {method, alignment, clip};
+    // Convert the SDK boolean (an integer type) to bool
+    return {method, alignment, clip != 0};
 }
 
 /**
