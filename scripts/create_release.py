@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-# -----------------------------------------------------------------------------
 # MIT License
 #
 # Copyright (c) 2020-2026 Ivo Steinbrecher
@@ -21,7 +19,6 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
-# -----------------------------------------------------------------------------
 """Compile and create a release for LaTeX2AI."""
 
 import os
