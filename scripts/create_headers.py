@@ -21,20 +21,20 @@
 # SOFTWARE.
 """Create the header containing constants for c++ and JS."""
 
-# Import python modules.
-import os
-import sys
+from pathlib import Path
 
 from utils import get_git_sha, get_repository_dir
 
 
-def write_if_changed(file_path, content):
+def write_if_changed(file_path: Path, content: str) -> None:
     """Write content to file_path, but only if the content differs.
 
     This keeps the file timestamp unchanged, so the build system does
     not recompile everything on each build.
     """
-    if os.path.isfile(file_path):
+    if file_path.is_dir():
+        raise ValueError(f"The path {file_path} is a directory, this is not supported.")
+    if file_path.is_file():
         with open(file_path) as existing_file:
             if existing_file.read() == content:
                 return
@@ -42,38 +42,25 @@ def write_if_changed(file_path, content):
         new_file.write(content)
 
 
-def get_license_text():
+def get_license_text() -> str:
     """Return the license text as a string."""
 
-    license_path = os.path.join(get_repository_dir(), "LICENSE")
+    license_path = get_repository_dir() / "LICENSE"
     with open(license_path) as license_file:
         return license_file.read().strip()
 
 
-def license_to_source(license_text, source_type):
+def license_to_source(license_text: str, source_type: str) -> str:
     """Convert the license text to a text that can be written to source
     code."""
 
-    header = None
     start_line = "-" * 77
-    if source_type == "py":
-        header = "# -*- coding: utf-8 -*-"
-        comment = "#"
-    elif source_type == "c" or source_type == "js":
+    if source_type == "c" or source_type == "js":
         comment = "//"
-    elif source_type == "bat":
-        comment = "@REM"
-    elif source_type == "sh":
-        header = "#! /bin/bash"
-        comment = "#"
-    elif source_type == "tex":
-        comment = "%"
     else:
         raise ValueError("Wrong extension!")
 
     source = []
-    if header is not None:
-        source.append(header)
     source.append(comment + " " + start_line)
     for line in license_text.split("\n"):
         if len(line) > 0:
@@ -84,7 +71,7 @@ def license_to_source(license_text, source_type):
     return "\n".join(source)
 
 
-def create_cpp_version_headers(dir_path, license_c):
+def create_cpp_version_headers(dir_path: Path, license_c: str):
     """Create the header containing the version definitions."""
 
     version_lines = [
@@ -98,17 +85,15 @@ def create_cpp_version_headers(dir_path, license_c):
     ]
 
     # The script is called form the base repository directory.
-    write_if_changed(
-        os.path.join(dir_path, "version.h"), license_c + "\n".join(version_lines)
-    )
+    write_if_changed(dir_path / "version.h", license_c + "\n".join(version_lines))
 
 
-def create_cpp_tex_headers(dir_path, license_c):
+def create_cpp_tex_headers(dir_path: Path, license_c: str) -> None:
     """Create the header containing the TeX definitions."""
 
-    def load_tex_code(file_name):
+    def load_tex_code(file_name: str) -> str:
         """Load the TeX code from the templates."""
-        tex_path = os.path.join("..", "tex", file_name)
+        tex_path = get_repository_dir() / "tex" / file_name
         with open(tex_path) as tex_file:
             return (tex_file.read().strip()).replace("\\", "\\\\").replace('"', '\\"')
 
@@ -131,11 +116,10 @@ def create_cpp_tex_headers(dir_path, license_c):
         "",
     ]
 
-    # The script is called form the base repository directory.
-    write_if_changed(os.path.join(dir_path, "tex.h"), license_c + "\n".join(tex_lines))
+    write_if_changed(dir_path / "tex.h", license_c + "\n".join(tex_lines))
 
 
-def create_cpp_headers():
+def create_cpp_headers() -> None:
     """Create the C++ headers."""
 
     # Get the license text.
@@ -143,14 +127,14 @@ def create_cpp_headers():
     license_c = license_to_source(license_text, "c")
 
     # Create the directory for the automatic generated headers.
-    dir_path = os.path.join(get_repository_dir(), "src/auto_generated")
-    os.makedirs(dir_path, exist_ok=True)
+    dir_path = get_repository_dir() / "src" / "auto_generated"
+    dir_path.mkdir(parents=True, exist_ok=True)
 
     create_cpp_version_headers(dir_path, license_c)
     create_cpp_tex_headers(dir_path, license_c)
 
 
-def create_js_headers():
+def create_js_headers() -> None:
     """Create the headers for the java script files."""
 
     # Create the header.
@@ -168,24 +152,17 @@ def create_js_headers():
     ]
 
     # If it does not exist, create the directory for the header.
-    dir_path = os.path.join(get_repository_dir(), "ui/js")
-    os.makedirs(dir_path, exist_ok=True)
+    dir_path = get_repository_dir() / "ui" / "js"
+    dir_path.mkdir(parents=True, exist_ok=True)
 
     # The script is called form the base repository directory.
     write_if_changed(
-        os.path.join(dir_path, "auto_generated.js"),
-        license_c + "\n".join(version_lines),
+        dir_path / "auto_generated.js", license_c + "\n".join(version_lines)
     )
 
 
 if __name__ == "__main__":
     """Execution part of script."""
-
-    if len(sys.argv) != 1:
-        raise ValueError("Wrong number of system arguments.")
-
-    # Change working directory to script directory.
-    os.chdir(os.path.dirname(__file__))
 
     create_cpp_headers()
     create_js_headers()

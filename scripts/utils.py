@@ -21,7 +21,6 @@
 # SOFTWARE.
 """Python utility functions."""
 
-# Import python modules.
 import os
 import platform
 import shutil
@@ -31,15 +30,15 @@ import zipfile
 from pathlib import Path
 
 
-def get_repository_dir():
+def get_repository_dir() -> Path:
     """Get the root directory of this repository."""
 
-    script_path = os.path.realpath(__file__)
-    root_dir = Path(os.path.dirname(os.path.dirname(script_path)))
+    script_path = Path(__file__).resolve()
+    root_dir = script_path.parent.parent
     return root_dir
 
 
-def check_clean_repo(repo_dir):
+def check_clean_repo(repo_dir) -> None:
     """Check if this is a clean repository."""
     is_clean_repo = clean_repository(repo_dir)
     if not is_clean_repo:
@@ -47,7 +46,7 @@ def check_clean_repo(repo_dir):
             sys.exit(1)
 
 
-def get_git_sha(repo=None):
+def get_git_sha(repo=None) -> str:
     """Return the git sha of the repository."""
 
     # Get the git sha of the repository.
@@ -58,7 +57,7 @@ def get_git_sha(repo=None):
     return out.decode("UTF-8").strip()
 
 
-def get_git_tag_or_hash(repo=None):
+def get_git_tag_or_hash(repo=None) -> tuple[str, str]:
     """Return the commit, if the commit has a tag, return the tag."""
 
     if is_github_runner():
@@ -76,15 +75,15 @@ def get_git_tag_or_hash(repo=None):
     )
     out, _err = process.communicate()
     tags = out.decode("UTF-8").strip().split("\n")
-    tags = [line.split(" ") for line in tags]
-    for sha, tag in tags:
+    tags_split = [line.split(" ") for line in tags]
+    for sha, tag in tags_split:
         if sha == git_sha:
             # This commit has a tag, return the tag.
             return git_sha, tag.split("/")[-1]
     return git_sha, git_sha[:7]
 
 
-def clean_repository(repository_dir):
+def clean_repository(repository_dir) -> bool:
     """Check if the repository is clean."""
 
     # Check if the repository is clean.
@@ -98,17 +97,17 @@ def clean_repository(repository_dir):
         return False
 
 
-def is_github_runner():
+def is_github_runner() -> bool:
     """Check if this script is executed by a github runner."""
     return "GITHUB_SHA" in os.environ.keys()
 
 
-def is_windows():
+def is_windows() -> bool:
     """Check if this script is executed on Windows."""
     return platform.system() == "Windows"
 
 
-def create_zip(output_zip: str, items: list[Path]):
+def create_zip(output_zip: str, items: list[Path]) -> None:
     """Create a zip file containing the given files and folders."""
     with zipfile.ZipFile(output_zip, "w", zipfile.ZIP_DEFLATED) as zf:
         for item in items:
@@ -125,7 +124,7 @@ def create_zip(output_zip: str, items: list[Path]):
                         zf.write(filepath, arcname=arcname)
 
 
-def remove_path(p: Path):
+def remove_path(p: Path) -> None:
     """Remove a file or directory."""
     if p.is_file() or p.is_symlink():
         p.unlink()
