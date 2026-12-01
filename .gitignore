@@ -1,5 +1,6 @@
 # Hidden files
 .*
+!.cmake-format.yaml
 
 # Visual Studio files
 .vs/*

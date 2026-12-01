@@ -1,0 +1,6 @@
+format:
+  line_width: 100
+  tab_size: 2
+markup:
+  # Do not reflow comments, otherwise the license header is reformatted and the insert-license hook adds it again
+  enable_markup: false
