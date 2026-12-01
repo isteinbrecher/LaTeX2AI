@@ -145,3 +145,9 @@ repos:
       - id: yamlfmt
         name: Run yamlfmt
         args: ["-formatter", "retain_line_breaks_single=true"]
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.1
+    hooks:
+      - id: prettier
+        name: Run prettier (Markdown)
+        types_or: [markdown]

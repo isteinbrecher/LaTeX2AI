@@ -1,6 +1,7 @@
 # Hidden files
 .*
 !.cmake-format.yaml
+!.prettierrc.json
 
 # Visual Studio files
 .vs/*
