@@ -74,7 +74,7 @@ namespace L2A
         /**
          * \brief Get the ai enums placement of the placed item.
          */
-        std::tuple<PlaceMethod, PlaceAlignment, AIBoolean> GetPlacement(const AIArtHandle& placed_item);
+        std::tuple<PlaceMethod, PlaceAlignment, bool> GetPlacement(const AIArtHandle& placed_item);
 
         /**
          * \brief Get the filepath of the linked file in a placed item.

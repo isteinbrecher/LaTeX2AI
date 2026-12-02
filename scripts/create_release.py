@@ -21,7 +21,6 @@
 # SOFTWARE.
 """Compile and create a release for LaTeX2AI."""
 
-import os
 import shutil
 import subprocess  # nosec B404
 from pathlib import Path
@@ -46,11 +45,11 @@ if __name__ == "__main__":
 
     # Sign the UI folder
     subprocess.call(  # nosec B603
-        [os.path.join(repo_dir, "scripts/ui_signing/sign_ui_folder.sh")],
+        [repo_dir / "scripts/ui_signing/sign_ui_folder.sh"],
         # stdout=open(os.devnull, "wb"),
     )
     ui_release_dir = repo_dir / "scripts" / "ui_signing" / "com.isteinbrecher.latex2ai"
-    if not os.path.isdir(ui_release_dir):
+    if not ui_release_dir.is_dir():
         raise ValueError("Could find the signed UI folder")
 
     # Get the current git identifier

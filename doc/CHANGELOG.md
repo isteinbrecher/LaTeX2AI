@@ -3,6 +3,7 @@
 - **pre-release**
     - Other:
         - Add support for Illustrator 2027
+        - Replace the Xcode and Visual Studio projects with a CMake build
 - **v1.1.0**
     - Features:
         - Added option to store the LaTeX2AI items in a temporary directory. This is now the default option.
